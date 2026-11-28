@@ -4,6 +4,7 @@ import { decodeChallenge } from "./game/links.ts";
 import { dailyPuzzles, localDate, pickPuzzles } from "./game/pick.ts";
 import { createGame, type Game, type Mode } from "./game/state.ts";
 import { markSeen, recordResult, saveDaily } from "./game/storage.ts";
+import { removeNetlifyBadge } from "./ui/netlify-badge.ts";
 import { playGame } from "./ui/round.ts";
 import {
   challengeScreen,
@@ -113,6 +114,7 @@ window.addEventListener("hashchange", route);
 watchViewport();
 applyMotion();
 route();
+removeNetlifyBadge();
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   void navigator.serviceWorker.register("./sw.js").catch(() => {

@@ -632,7 +632,7 @@ h2 {
 
 /* ---------- Hosting badge ---------- */
 
-/* Netlify adds a badge in the bottom right corner. Keep the controls above it. */
+/* Netlify adds a badge in the bottom right corner. Keep the controls above it until it is removed. */
 :root:has(#nl-badge-frame) .stage {
   padding-bottom: calc(68px + env(safe-area-inset-bottom));
 }
