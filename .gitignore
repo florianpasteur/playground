@@ -3,4 +3,5 @@ dist/
 .DS_Store
 .idea/
 .claude/
+.netlify/
 projects/*/review.html

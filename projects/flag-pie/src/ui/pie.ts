@@ -36,6 +36,6 @@ export function pie(slices: Slice[]): SVGSVGElement {
     }
     start = end;
   }
-  svg.append(shape("circle", { r: "1", fill: "none", stroke: "#0b2a4a33", "stroke-width": "0.012" }));
+  svg.append(shape("circle", { r: "1", class: "pie-outline" }));
   return svg;
 }

@@ -1,11 +1,10 @@
 # playground
 
-Small, unrelated projects, published together to GitHub Pages:
-<https://florianpasteur.github.io/playground/>
+Small, unrelated projects in one repository. Each can be published on its own.
 
-| Project | Description |
-|---|---|
-| [flag-pie](projects/flag-pie/) | Guess the flag from its pie chart. |
+| Project | Description | Live |
+|---|---|---|
+| [flag-pie](projects/flag-pie/) | Guess the flag from its pie chart. | <https://flag-pie.netlify.app/> |
 
 ## Commands
 
@@ -22,7 +21,11 @@ npm run build      # builds every project into dist/
 npm run preview    # serves dist/ at http://localhost:4173/playground/
 ```
 
-Pushing to `main` runs the tests, builds the site and deploys it.
+## Publishing
+
+Each project has its own Netlify site, deployed by hand. The command is in the project's README.
+
+Pushing to `main` runs the tests and the build. It deploys nothing.
 
 ## Adding a project
 

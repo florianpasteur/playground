@@ -1,4 +1,4 @@
-// Serves dist/ under /playground/, the same sub-path GitHub Pages uses.
+// Serves dist/ under /playground/, to check that projects work from a sub-path.
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { dirname, extname, join, normalize } from "node:path";

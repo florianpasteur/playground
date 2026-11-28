@@ -175,6 +175,7 @@ When N = 1, none of this is shown.
 
 ## 4. Screens and responsive behaviour [New]
 
+- The game does not copy the reel's colours. It uses a warm "paper atlas" theme: beige background, brown ink, cream cards and a teal accent. The values are the variables at the top of `src/style.css`.
 - The game is drawn in a 9:16 stage that scales to fit. On desktop it is centred and the background colour fills the window.
 - Sizes scale from the 1080×1920 reference.
 - The input sits under the pie, with the guess markers and the Skip button beside it.
@@ -263,7 +264,7 @@ Use these to test the script. Shares are measured from video frames, listed cloc
 ### 7.1 Constraints
 
 - Static files only. No server, database, account, API key or runtime third-party request.
-- Hosted on GitHub Pages under a sub-path, so all asset URLs are relative.
+- Hosted on its own Netlify site. Asset URLs are relative, so it also works under a sub-path.
 - No analytics or cookies.
 
 ### 7.2 Stack
@@ -274,7 +275,7 @@ Use these to test the script. Shares are measured from video frames, listed cloc
 
 ### 7.3 Repository
 
-Flag Pie lives in [`playground`](https://github.com/florianpasteur/playground), a repository shared by several small, unrelated projects. The game is served at `https://florianpasteur.github.io/playground/flag-pie/`.
+Flag Pie lives in [`playground`](https://github.com/florianpasteur/playground), a repository shared by several small, unrelated projects. The game is served at `https://flag-pie.netlify.app/`.
 
 ```
 playground/
@@ -282,9 +283,9 @@ playground/
   package.json                npm workspaces: "projects/*"
   tsconfig.base.json
   scripts/
-    build-site.mjs            builds every project into dist/<slug>/ and writes the index page
+    build-site.mjs            builds every project into dist/<slug>/ for local preview
   .github/workflows/
-    deploy.yml                build, test, publish dist/ to GitHub Pages
+    test.yml                  test and build on every push
   projects/
     flag-pie/
       project.json            title, description, thumbnail, listed
@@ -309,9 +310,9 @@ playground/
 Rules for every project:
 
 - One folder under `projects/`, named like its URL. It does not import from another project.
-- It has a `project.json`. If its `package.json` has a `build` script, the output of `dist/` is published. Otherwise the folder is a plain static site and is copied as is.
+- It has a `project.json`. If its `package.json` has a `build` script, `dist/` is what gets published. Otherwise the folder is a plain static site.
 - Relative asset URLs only.
-- All projects share one web origin, so storage keys and cache names start with the project's name.
+- Storage keys and cache names start with the project's name, as the local preview serves all projects from one origin.
 - A service worker is scoped to its project folder.
 - Add shared code (`packages/`) only once two projects need the same thing.
 

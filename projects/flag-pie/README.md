@@ -16,6 +16,19 @@ npm run data --workspace projects/flag-pie
 `data` regenerates `src/data/puzzles.json` from the flags, and writes `review.html`,
 which shows every pie beside its flags. Open it after any data change.
 
+## Publishing
+
+Live at <https://flag-pie.netlify.app/>, a Netlify site that holds only this game.
+Deploys are manual. From the repository root, build and then upload:
+
+```bash
+npm run build --workspace projects/flag-pie
+```
+
+```bash
+npx netlify-cli deploy --no-build --prod --filter flag-pie --dir "$PWD/projects/flag-pie/dist" --site 3f326bf4-fba3-4c27-a144-ac6636f2dffb
+```
+
 ## Data
 
 - `public/flags/*.svg` come from [hampusborgos/country-flags](https://github.com/hampusborgos/country-flags)
