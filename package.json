@@ -1,0 +1,17 @@
+{
+  "name": "playground",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "projects/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace projects/flag-pie",
+    "test": "npm run test --workspaces --if-present",
+    "build": "node scripts/build-site.mjs",
+    "preview": "node scripts/serve-dist.mjs"
+  }
+}
